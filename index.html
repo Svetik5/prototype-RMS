@@ -59,67 +59,6 @@
             padding: 28px 32px 32px 32px;
         }
 
-        .search-form {
-            background: #f9fafb;
-            border-radius: 20px;
-            padding: 20px 24px;
-            margin-bottom: 28px;
-            border: 1px solid #eef2ff;
-        }
-        .form-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-bottom: 20px;
-            align-items: flex-end;
-        }
-        .form-group {
-            flex: 1;
-            min-width: 150px;
-        }
-        .form-group label {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #475569;
-            margin-bottom: 6px;
-        }
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 12px;
-            border: 1px solid #cbd5e1;
-            background: white;
-            font-size: 0.9rem;
-        }
-        .button-group {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 8px;
-        }
-        .btn {
-            background: white;
-            border: 1px solid #cbd5e1;
-            padding: 8px 20px;
-            border-radius: 40px;
-            font-weight: 500;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: 0.2s;
-            color: #1e293b;
-        }
-        .btn-primary {
-            background: #3b82f6;
-            border-color: #3b82f6;
-            color: white;
-        }
-        .btn-primary:hover {
-            background: #2563eb;
-        }
-
         .mp-search-block {
             background: #ffffff;
             border: 1px solid #e2e8f0;
@@ -140,6 +79,23 @@
         .mp-select-group {
             flex: 1;
             min-width: 150px;
+        }
+        .mp-input-group label, .mp-select-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        .mp-input-group input, .mp-select-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.9rem;
         }
         .mp-search-btn {
             background: #3b82f6;
@@ -182,24 +138,51 @@
             background: #ffffff;
             border: 1px solid #eef2ff;
             border-radius: 20px;
-            padding: 18px;
+            padding: 20px 24px;
             margin-bottom: 16px;
             box-shadow: 0 1px 2px rgba(0,0,0,0.05);
         }
-        .order-row {
+        .order-header {
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+        .order-number-large {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.2px;
+            line-height: 1.3;
+        }
+        .order-date-sub {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+        .order-fields-grid {
             display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .order-field-row {
+            display: flex;
+            align-items: baseline;
             flex-wrap: wrap;
-            margin-bottom: 12px;
             font-size: 0.9rem;
         }
-        .order-label {
-            font-weight: 700;
-            width: 180px;
+        .field-label {
+            font-weight: 600;
+            width: 130px;
             color: #334155;
+            flex-shrink: 0;
         }
-        .order-value {
+        .field-value {
             color: #0f172a;
             font-weight: 500;
+            word-break: break-word;
+            flex: 1;
         }
         .status-badge {
             background: #dcfce7;
@@ -215,15 +198,18 @@
             gap: 12px;
             margin-top: 16px;
             flex-wrap: wrap;
+            border-top: 1px solid #edf2f7;
+            padding-top: 18px;
         }
         .small-btn {
             background: #f1f5f9;
             border: none;
-            padding: 6px 16px;
+            padding: 6px 18px;
             border-radius: 30px;
             font-size: 0.75rem;
             font-weight: 500;
             cursor: pointer;
+            transition: 0.15s;
         }
         .small-btn.ship {
             background: #3b82f6;
@@ -233,6 +219,10 @@
             background: #cbd5e1;
             cursor: not-allowed;
             opacity: 0.6;
+        }
+        .small-btn:hover:not(.disabled) {
+            transform: translateY(-1px);
+            filter: brightness(0.96);
         }
         .error-box {
             background: #fff1f0;
@@ -264,6 +254,18 @@
         .tab-content.active {
             display: block;
         }
+        .comment-text {
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            width: auto;
+            font-style: italic;
+        }
+        .rub-sign {
+            font-weight: normal;
+            margin-left: 2px;
+        }
     </style>
 </head>
 <body>
@@ -277,18 +279,18 @@
         <!-- Вкладка: Поиск заказов (стандартный RMS) -->
         <div id="tab-standard" class="tab-content">
             <div class="empty-orders" style="border: none; text-align: center; padding: 60px 20px;">
-                Поиск заказов стандартный поиск
+                Поиск заказов (стандартный функционал в разработке)
             </div>
         </div>
 
         <!-- Вкладка: Журнал заказов -->
         <div id="tab-journal" class="tab-content">
             <div class="empty-orders" style="border: none; text-align: center; padding: 60px 20px;">
-                 Журнал заказов 
+                Журнал заказов — здесь будет история
             </div>
         </div>
 
-        <!-- Вкладка: Поиск заказов МП (основной функционал) -->
+        <!-- Вкладка: Поиск заказов МП (исправлено: оплата = сумма, вид оплаты = наличный/безналичный) -->
         <div id="tab-mpsearch" class="tab-content active">
             <div class="mp-search-block">
                 <div class="mp-input-row">
@@ -321,70 +323,107 @@
 </div>
 
 <script>
-    // ---------- МОК ДАННЫХ OMS ----------
+    // ---------- МОК ДАННЫХ (обновлены: paymentAmount = сумма float, paymentTypeCash = "наличный"/"безналичный") ----------
     const mockDatabase = {
         ozon: {
             "07248236-0847-1": {
                 internalOrderId: "2606-110200-05170",
                 status: "Готов к выдаче",
-                date: "2025-03-18 14:23",
-                items: "2 шт: Футболка (L), Джинсы (42)",
+                orderDate: "2025-03-18 14:23",
                 client: "Анна С.",
-                canShip: true
+                canShip: true,
+                deliveryDate: "2026-06-15",
+                paymentTypeCash: "Безналичный",     // вид оплаты: только наличный/безналичный
+                paymentAmount: 3490.50,             // сумма float
+                comment: "Позвонить за 30 минут"
             }
         },
         wb: {
             "4347984469": {
                 internalOrderId: "2606-110200-05171",
                 status: "Готов к выдаче",
-                date: "2025-03-17 18:45",
-                items: "3 шт: Кружка керамика, 2 книги",
+                orderDate: "2025-03-17 18:45",
                 client: "Мария П.",
-                canShip: true
+                canShip: true,
+                deliveryDate: "2026-06-18",
+                paymentTypeCash: "Наличный",
+                paymentAmount: 1250.00,
+                comment: "-"
             },
             "204199803-0001": {
                 internalOrderId: "2606-110200-05173",
                 status: "На сборке",
-                date: "2025-03-19 09:12",
-                items: "1 шт: Наушники",
+                orderDate: "2025-03-19 09:12",
                 client: "Илья В.",
-                canShip: false
+                canShip: false,
+                deliveryDate: "2026-06-20",
+                paymentTypeCash: "Безналичный",
+                paymentAmount: 7899.99,
+                comment: "-"
             }
         },
         yandex: {
             "53039023232": {
                 internalOrderId: "2606-110200-05172",
                 status: "Выдан частично",
-                date: "2025-03-16 11:30",
-                items: "1 шт: Смартфон Samsung",
+                orderDate: "2025-03-16 11:30",
                 client: "Дмитрий К.",
-                canShip: false
+                canShip: false,
+                deliveryDate: "2026-06-14",
+                paymentTypeCash: "Наличный",
+                paymentAmount: 5600.00,
+                comment: "Нужен чек для бухгалтерии"
             }
         },
         tshop: {
-            "1234-123456-12345": {
-                internalOrderId: "2606-110200-05174",
-                status: "Готов к выдаче",
-                date: "2025-03-20 10:15",
-                items: "2 шт: Сумка, Ремень",
-                client: "Елена П.",
-                canShip: true
-            },
             "123456": {
                 internalOrderId: "2606-110200-05175",
                 status: "Готов к выдаче",
-                date: "2025-03-20 12:00",
-                items: "1 шт: Чехол для телефона",
+                orderDate: "2025-03-20 12:00",
                 client: "Олег Н.",
-                canShip: true
+                canShip: true,
+                deliveryDate: "2026-06-21",
+                paymentTypeCash: "Наличный",
+                paymentAmount: 890.00,
+                comment: "без звонка"
             }
         }
     };
+
+    // Форматирование даты "2025-03-18 14:23" -> "18.03.2025"
+    function formatDateToRussian(dateTimeStr) {
+        if (!dateTimeStr) return "—";
+        const datePart = dateTimeStr.split(' ')[0];
+        const parts = datePart.split('-');
+        if (parts.length === 3) {
+            return `${parts[2]}.${parts[1]}.${parts[0]}`;
+        }
+        return dateTimeStr;
+    }
+
+    // Форматирование даты доставки YYYY-MM-DD -> DD.MM.YYYY
+    function formatDeliveryDate(deliveryDateStr) {
+        if (!deliveryDateStr) return "—";
+        const parts = deliveryDateStr.split('-');
+        if (parts.length === 3) {
+            return `${parts[2]}.${parts[1]}.${parts[0]}`;
+        }
+        return deliveryDateStr;
+    }
+
+    // Форматирование суммы: число -> "1 234.56 ₽"
+    function formatAmount(amount) {
+        if (amount === undefined || amount === null) return "—";
+        const num = parseFloat(amount);
+        if (isNaN(num)) return "—";
+        return num.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₽";
+    }
 
     function normalizeNumber(raw) {
         return raw.trim().replace(/\s+/g, ' ');
     }
 
+    // Поиск в OMS (возвращает данные с новыми полями)
     function searchInOMS(marketplace, orderNumber) {
         return new Promise((resolve, reject) => {
             if (orderNumber.toLowerCase() === "error500") {
@@ -401,10 +440,13 @@
                             marketplaceOrderNumber: orderNumber,
                             marketplace: marketplace,
                             status: found.status,
-                            date: found.date,
-                            items: found.items,
+                            orderDate: found.orderDate,
                             client: found.client,
-                            canShip: found.canShip
+                            canShip: found.canShip,
+                            deliveryDate: found.deliveryDate,
+                            paymentTypeCash: found.paymentTypeCash,   // "наличный" / "безналичный"
+                            paymentAmount: found.paymentAmount,       // float сумма
+                            comment: found.comment || "—"
                         }
                     });
                 } else {
@@ -426,23 +468,72 @@
         orderListContainer.innerHTML = `<div class="loading-spinner"><div class="spinner"></div><span>Поиск через OMS...</span></div>`;
     }
 
+    // Отрисовка карточки с суммой (Оплата) и видом оплаты (наличный/безналичный)
     function showOrderCard(orderData) {
         const shipDisabled = !orderData.canShip;
         const shipBtnClass = shipDisabled ? "small-btn ship disabled" : "small-btn ship";
         const shipTooltip = shipDisabled ? "disabled title='Отгрузка недоступна'" : "";
+        
+        const formattedOrderDate = formatDateToRussian(orderData.orderDate);
+        const formattedDeliveryDate = formatDeliveryDate(orderData.deliveryDate);
+        const paymentAmountStr = formatAmount(orderData.paymentAmount);
+        
+        const escape = (str) => {
+            if (!str) return '';
+            return String(str).replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        };
+        
+        const internalId = escape(orderData.internalOrderId);
+        const orderDateStr = escape(formattedOrderDate);
+        const deliveryDateStr = escape(formattedDeliveryDate);
+        const clientName = escape(orderData.client);
+        const paymentTypeCash = escape(orderData.paymentTypeCash);
+        const commentText = escape(orderData.comment);
+        const statusText = escape(orderData.status);
+        // Сумма уже экранирована через formatAmount, но дополнительно экранируем для HTML
+        const safeAmount = escape(paymentAmountStr);
+        
         const cardHtml = `
             <div class="order-card">
-                <div class="order-row"><div class="order-label">Внутренний номер RMS:</div><div class="order-value"><strong>${escapeHtml(orderData.internalOrderId)}</strong></div></div>
-                <div class="order-row"><div class="order-label">Номер маркетплейса:</div><div class="order-value">${escapeHtml(orderData.marketplaceOrderNumber)}</div></div>
-                <div class="order-row"><div class="order-label">Маркетплейс:</div><div class="order-value">${escapeHtml(orderData.marketplace.toUpperCase())}</div></div>
-                <div class="order-row"><div class="order-label">Дата заказа:</div><div class="order-value">${escapeHtml(orderData.date)}</div></div>
-                <div class="order-row"><div class="order-label">Клиент:</div><div class="order-value">${escapeHtml(orderData.client)}</div></div>
-                <div class="order-row"><div class="order-label">Состав:</div><div class="order-value">${escapeHtml(orderData.items)}</div></div>
-                <div class="order-row"><div class="order-label">Статус:</div><div class="order-value"><span class="status-badge">${escapeHtml(orderData.status)}</span></div></div>
+                <div class="order-header">
+                    <div class="order-number-large">${internalId}</div>
+                    <div class="order-date-sub">от ${orderDateStr}</div>
+                </div>
+                <div class="order-fields-grid">
+                    <div class="order-field-row">
+                        <div class="field-label">Дата доставки:</div>
+                        <div class="field-value">${deliveryDateStr}</div>
+                    </div>
+                    <div class="order-field-row">
+                        <div class="field-label">Контрагент:</div>
+                        <div class="field-value">${clientName}</div>
+                    </div>
+                    <div class="order-field-row">
+                        <div class="field-label">Вид оплаты:</div>
+                        <div class="field-value">${paymentTypeCash}</div>
+                    </div>
+                    <div class="order-field-row">
+                        <div class="field-label">Оплата:</div>
+                        <div class="field-value"><strong>${safeAmount}</strong></div>
+                    </div>
+                    <div class="order-field-row">
+                        <div class="field-label">Комментарий:</div>
+                        <div class="field-value"><span class="comment-text">${commentText}</span></div>
+                    </div>
+                    <div class="order-field-row">
+                        <div class="field-label">Статус заказа:</div>
+                        <div class="field-value"><span class="status-badge">${statusText}</span></div>
+                    </div>
+                </div>
                 <div class="action-buttons">
-                    <button class="small-btn" onclick="alert('📦 Список товаров: ${escapeHtml(orderData.items)}')">📋 Открыть товары</button>
-                    <button class="small-btn" onclick="alert('🏷️ Печать ярлыка для заказа ${orderData.internalOrderId} отправлена.')">🏷️ Печать ярлыка</button>
-                    <button class="${shipBtnClass}" ${shipTooltip} ${!shipDisabled ? `onclick="alert('✅ Отгрузка заказа ${orderData.internalOrderId} выполнена!')"` : ''}>🚚 Отгрузить заказ</button>
+                    <button class="small-btn" onclick="alert(' Товары по заказу ${internalId}: информация загружена.')">Открыть товары</button>
+                    <button class="small-btn" onclick="alert(' Печать ярлыка для заказа ${internalId} отправлена.')">Печать ярлыка</button>
+                    <button class="${shipBtnClass}" ${shipTooltip} ${!shipDisabled ? `onclick="alert(' Отгрузка заказа ${internalId} выполнена успешно!')"` : ''}>Отгрузить заказ</button>
                 </div>
             </div>
         `;
@@ -450,11 +541,11 @@
     }
 
     function showNotFound(query) {
-        orderListContainer.innerHTML = `<div class="empty-orders" style="background:#fff9f0; border-color:#fcd34d;">❌ Не найден заказ с номером «${escapeHtml(query)}»<br><small>Проверьте номер или маркетплейс.</small></div>`;
+        orderListContainer.innerHTML = `<div class="empty-orders" style="background:#fff9f0; border-color:#fcd34d;">🔍 Не найден заказ с номером «${escapeHtml(query)}»<br><small>Проверьте номер или маркетплейс.</small></div>`;
     }
 
     function showError(errorMsg) {
-        orderListContainer.innerHTML = `<div class="error-box">⚠️ Ошибка OMS: ${escapeHtml(errorMsg)}<br><small>Попробуйте позже или используйте стандартный поиск.</small></div>`;
+        orderListContainer.innerHTML = `<div class="error-box"> Ошибка OMS: ${escapeHtml(errorMsg)}<br><small>Попробуйте позже.</small></div>`;
     }
 
     function escapeHtml(str) {
@@ -471,7 +562,7 @@
         let rawNumber = mpOrderInput.value;
         const marketplace = marketplaceSelect.value;
         if (!rawNumber.trim()) {
-            renderEmptyState("⚠️ Введите номер заказа маркетплейса.");
+            renderEmptyState(" Введите номер заказа маркетплейса.");
             return;
         }
         const normalized = normalizeNumber(rawNumber);
@@ -497,21 +588,12 @@
             tabs.forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
             contents.forEach(content => content.classList.remove('active'));
-            document.getElementById(`tab-${targetId}`).classList.add('active');
+            const activeTab = document.getElementById(`tab-${targetId}`);
+            if (activeTab) activeTab.classList.add('active');
         });
     });
 
-    // Заглушки для демо-кнопок на стандартной вкладке
-    const standardSearchBtn = document.getElementById('standardSearchBtnDemo');
-    if (standardSearchBtn) {
-        standardSearchBtn.addEventListener('click', () => alert('Стандартный поиск по RMS. Для поиска по номеру МП перейдите на вкладку "Поиск заказов МП"'));
-    }
-    const qrBtn = document.getElementById('qrSearchBtnDemo');
-    if (qrBtn) qrBtn.addEventListener('click', () => alert('Поиск по QR-коду — в разработке'));
-    const extBtn = document.getElementById('extendedSearchBtnDemo');
-    if (extBtn) extBtn.addEventListener('click', () => alert('Расширенный поиск юрлиц'));
-
-    // Основной обработчик для поиска по МП
+    // Обработчики поиска
     const mpSearchBtn = document.getElementById('mpSearchBtn');
     mpSearchBtn.addEventListener('click', performMpSearch);
     mpOrderInput.addEventListener('keypress', (e) => {
